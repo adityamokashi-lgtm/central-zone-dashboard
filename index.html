@@ -4366,21 +4366,30 @@ function buildWhatsAppMessage(o){
 
 function logDealerAction(o){
   if (!CLICK_LOG_ENDPOINT || CLICK_LOG_ENDPOINT.indexOf('PASTE_YOUR') === 0) return;
+  const payload = JSON.stringify({
+    zdmName: getZdmName(),
+    dealerCode: o.dealerCode,
+    dealerName: o.dealerName,
+    region: o.region,
+    zone: o.zone,
+    status: o.status,
+    suggestion: o.suggestion
+  });
   try {
-    fetch(CLICK_LOG_ENDPOINT, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({
-        zdmName: getZdmName(),
-        dealerCode: o.dealerCode,
-        dealerName: o.dealerName,
-        region: o.region,
-        zone: o.zone,
-        status: o.status,
-        suggestion: o.suggestion
-      })
-    });
+    if (navigator.sendBeacon) {
+      // sendBeacon guarantees delivery even though the page is about to
+      // navigate away to WhatsApp right after this — a plain fetch() can get
+      // silently cancelled mid-flight in that situation on mobile browsers.
+      const blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+      navigator.sendBeacon(CLICK_LOG_ENDPOINT, blob);
+    } else {
+      fetch(CLICK_LOG_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: payload
+      });
+    }
   } catch (err) { /* fail silently — never block the WhatsApp handoff */ }
 }
 
