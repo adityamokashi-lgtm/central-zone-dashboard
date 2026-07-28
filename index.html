@@ -4300,7 +4300,7 @@ const REGIONS = JSON.parse(document.getElementById('region-data').textContent);
 const OUTLETS = JSON.parse(document.getElementById('outlet-data').textContent);
 
 // ⬇️ PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE (see setup steps) ⬇️
-const CLICK_LOG_ENDPOINT = "https://script.google.com/a/macros/onlinesales.ai/s/AKfycbw2rj1aIrFGE4hSW0-camLsPr5qiyh_kX2iD1vnfW0Sa0c00TgSj_kw3L0kgqL18ip_/exec";
+const CLICK_LOG_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
 
 const STATUS_PRIORITY = { 'Top-up Needed': 0, 'Increase DB': 0, 'All Good': 1 };
 OUTLETS.forEach(o => { o._prio = STATUS_PRIORITY.hasOwnProperty(o.status) ? STATUS_PRIORITY[o.status] : 1; });
