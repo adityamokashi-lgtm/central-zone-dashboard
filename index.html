@@ -37,9 +37,21 @@
   .topbar-sub{font-size:12.5px; color:#B7B0A0; margin-top:2px;}
   .topbar-meta{font-size:11.5px; color:#9C9484; text-align:right; font-family:'IBM Plex Mono', monospace;}
 
+  .mode-toggle-bar{
+    background:var(--ink-3); display:flex; gap:0; padding:0 28px;
+    border-bottom:1px solid #2C3A47; position:sticky; top:62px; z-index:58;
+  }
+  .mode-btn{
+    background:none; border:none; color:#9C9484; padding:11px 20px; font-size:13px;
+    font-weight:600; cursor:pointer; font-family:'IBM Plex Sans', sans-serif;
+    border-bottom:3px solid transparent; margin-bottom:-1px;
+  }
+  .mode-btn.active{color:#EDEAE0; border-bottom-color:var(--amber);}
+  .mode-btn:hover{color:var(--amber);}
+
   .breadcrumb{
     background:var(--ink-2); padding:10px 28px; display:flex; align-items:center; gap:8px;
-    font-size:13px; position:sticky; top:62px; z-index:59; border-bottom:1px solid #2C3A47;
+    font-size:13px; position:sticky; top:102px; z-index:57; border-bottom:1px solid #2C3A47;
     flex-wrap:wrap;
   }
   .crumb{color:#9C9484; cursor:pointer; font-weight:500; padding:6px 2px; display:inline-block;}
@@ -90,6 +102,7 @@
   .metric-tile:last-child{border-right:none;}
   .em-label{font-size:10px; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); margin-bottom:3px;}
   .em-value{font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:15px;}
+  .em-subvalue{font-size:10.5px; color:var(--muted); margin-top:2px;}
 
   .achieve-bar-wrap{margin-bottom:12px;}
   .achieve-bar-labels{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-bottom:4px;}
@@ -251,7 +264,9 @@
 
   @media (max-width: 880px){
     header.topbar{padding:14px 16px 12px;}
-    .breadcrumb{padding:9px 16px; top:60px;}
+    .mode-toggle-bar{padding:0 16px; top:60px; overflow-x:auto;}
+    .mode-btn{padding:10px 14px; font-size:12px; white-space:nowrap;}
+    .breadcrumb{padding:9px 16px; top:98px;}
     main{padding:16px 14px 60px;}
     table.outlet-table{display:none;}
     .card-list{display:block;}
@@ -272,9 +287,24 @@
     </div>
   </header>
 
+  <div class="mode-toggle-bar">
+    <button class="mode-btn" id="modeYtdBtn" data-mode="ytd">YTD (through last month)</button>
+    <button class="mode-btn active" id="modeCurrentBtn" data-mode="current">Current Month</button>
+  </div>
+
   <div class="breadcrumb" id="breadcrumb"></div>
 
   <main>
+    <!-- ============ SCREEN YTD-ZONE ============ -->
+    <div class="screen" id="screen-ytd-zone">
+      <div class="kpi-cards" id="ytdZoneCards"></div>
+    </div>
+
+    <!-- ============ SCREEN YTD-REGION ============ -->
+    <div class="screen" id="screen-ytd-region">
+      <div class="kpi-cards" id="ytdRegionCards"></div>
+    </div>
+
     <!-- ============ SCREEN 1: ZONE ============ -->
     <div class="screen active" id="screen-zone">
       <div class="kpi-cards" id="zoneCards"></div>
@@ -4812,6 +4842,127 @@
   "suggestion": "No action needed \u2014 wallet and daily budget are tracking fine."
  }
 ]</script>
+<script id="ytd-zone-data" type="application/json">{
+ "zone": "Central",
+ "spendTarget": 34059669.0,
+ "spendActual": 32549243.939999998,
+ "spendProjected": 32549243.939999998,
+ "spendAchPct": 0.9556535602269064,
+ "enqTarget": 129378.0,
+ "enqActual": 109513.0,
+ "enqProjected": 109513.0,
+ "enqAchPct": 0.8464576666821253,
+ "retailTarget": 6452.0,
+ "retailActual": 5913.0,
+ "retailProjected": 5913.0,
+ "retailAchPct": 0.916460012399256,
+ "cpeTarget": 263.2570375179706,
+ "cpeActual": 297.21808314994564,
+ "convTarget": 0.04986937500966161,
+ "convActual": 0.05399358980212395,
+ "cprTarget": 5278.931959082455,
+ "cprActual": 5504.692024353119,
+ "pacingFlag": "Amber",
+ "comment": "If Spend = 100%: +5082 enq (total 114595), +274 retail (total 6187). CPE is 12.9% above target - even at 100% spend, enquiry target will be missed."
+}</script>
+<script id="ytd-region-data" type="application/json">[
+ {
+  "region": "CRO 1",
+  "spendTarget": 9161520.0,
+  "spendActual": 8075207.25,
+  "spendProjected": 8075207.25,
+  "spendAchPct": 0.8814265809603646,
+  "enqTarget": 30274.0,
+  "enqActual": 22680.0,
+  "enqProjected": 22680.0,
+  "enqAchPct": 0.749157693069961,
+  "retailTarget": 1605.0,
+  "retailActual": 1245.0,
+  "retailProjected": 1245.0,
+  "retailAchPct": 0.7757009345794392,
+  "cpeTarget": 302.62007002708594,
+  "cpeActual": 356.0497023809524,
+  "convTarget": 0.05301578912598269,
+  "convActual": 0.05489417989417989,
+  "cprTarget": 5708.112149532711,
+  "cprActual": 6486.110240963855,
+  "pacingFlag": "Red",
+  "comment": "If Spend = 100%: +3051 enq (total 25731), +167 retail (total 1412). CPE is 17.7% above target - even at 100% spend, enquiry target will be missed.",
+  "zone": "Central"
+ },
+ {
+  "region": "CRO 2",
+  "spendTarget": 7836719.0,
+  "spendActual": 6810968.1499999985,
+  "spendProjected": 6810968.1499999985,
+  "spendAchPct": 0.8691096554565755,
+  "enqTarget": 30002.0,
+  "enqActual": 25604.0,
+  "enqProjected": 25604.000000000004,
+  "enqAchPct": 0.8534097726818214,
+  "retailTarget": 1717.0,
+  "retailActual": 1773.0,
+  "retailProjected": 1773.0000000000002,
+  "retailAchPct": 1.0326150262085034,
+  "cpeTarget": 261.20655289647357,
+  "cpeActual": 266.0118790032807,
+  "convTarget": 0.057229518032131194,
+  "convActual": 0.06924699265739728,
+  "cprTarget": 4564.192778101339,
+  "cprActual": 3841.493598420755,
+  "pacingFlag": "Amber",
+  "comment": "If Spend = 100%: +3856 enq (total 29460), +267 retail (total 2040). CPE is 1.8% above target - even at 100% spend, enquiry target will be missed.",
+  "zone": "Central"
+ },
+ {
+  "region": "CRO 3",
+  "spendTarget": 12530144.0,
+  "spendActual": 12011731.969999997,
+  "spendProjected": 12011731.969999997,
+  "spendAchPct": 0.9586268098754489,
+  "enqTarget": 48082.0,
+  "enqActual": 38581.0,
+  "enqProjected": 38581.0,
+  "enqAchPct": 0.802400066552972,
+  "retailTarget": 1740.0,
+  "retailActual": 1542.0,
+  "retailProjected": 1542.0,
+  "retailAchPct": 0.8862068965517241,
+  "cpeTarget": 260.59947589534545,
+  "cpeActual": 311.3380153443404,
+  "convTarget": 0.03618817852834741,
+  "convActual": 0.03996785982737617,
+  "cprTarget": 7201.232183908046,
+  "cprActual": 7789.709448767832,
+  "pacingFlag": "Amber",
+  "comment": "If Spend = 100%: +1665 enq (total 40246), +67 retail (total 1609). CPE is 19.5% above target - even at 100% spend, enquiry target will be missed.",
+  "zone": "Central"
+ },
+ {
+  "region": "CRO 4",
+  "spendTarget": 4531286.0,
+  "spendActual": 5651336.569999999,
+  "spendProjected": 5651336.569999999,
+  "spendAchPct": 1.2471816102536895,
+  "enqTarget": 21020.0,
+  "enqActual": 22648.0,
+  "enqProjected": 22648.0,
+  "enqAchPct": 1.0774500475737392,
+  "retailTarget": 1390.0,
+  "retailActual": 1353.0,
+  "retailProjected": 1353.0,
+  "retailAchPct": 0.9733812949640288,
+  "cpeTarget": 215.57021883920075,
+  "cpeActual": 249.52916681384667,
+  "convTarget": 0.06612749762131304,
+  "convActual": 0.05974037442599788,
+  "cprTarget": 3259.9179856115106,
+  "cprActual": 4176.89325203252,
+  "pacingFlag": "Green",
+  "comment": "CPE is 15.8% above target - even at 100% spend, enquiry target will be missed. Conv% is 9.7% below target - even at 100% enquiries, retail target will be missed.",
+  "zone": "Central"
+ }
+]</script>
 <script>
 const ZONE = JSON.parse(document.getElementById('zone-data').textContent);
 const REGIONS = JSON.parse(document.getElementById('region-data').textContent);
@@ -4828,6 +4979,10 @@ const fmtInr = (n) => n === null || n === undefined ? '—' : '₹' + Math.round
 const fmtPct = (n) => n === null || n === undefined ? '—' : (n*100 < 1000 ? (n*100).toFixed(1) : n.toFixed(1)) + '%';
 const fmtPct1 = (n) => n === null || n === undefined ? '—' : n.toFixed(1) + '%';
 
+const YTD_ZONE = JSON.parse(document.getElementById('ytd-zone-data').textContent);
+const YTD_REGIONS = JSON.parse(document.getElementById('ytd-region-data').textContent);
+
+let mode = 'current'; // 'current' | 'ytd'
 let nav = { level: 'zone', region: null };
 let outletState = { search:'', region:'', status:'', source:'', sortKey:'_prio', sortDir:'asc' };
 
@@ -4962,13 +5117,21 @@ function cleanStatus(status){
 // ---------- breadcrumb ----------
 function renderBreadcrumb(){
   const bc = document.getElementById('breadcrumb');
-  let html = `<span class="crumb ${nav.level==='zone'?'active':''}" data-go="zone">Central Zone</span>`;
-  if (nav.level === 'region' || nav.level === 'outlet'){
-    html += `<span class="crumb-sep">›</span><span class="crumb ${nav.level==='region'?'active':''}" data-go="region">Regions</span>`;
-  }
-  if (nav.level === 'outlet'){
-    const label = nav.region ? nav.region : 'All Outlets';
-    html += `<span class="crumb-sep">›</span><span class="crumb active">${label}</span>`;
+  let html = '';
+  if (mode === 'ytd'){
+    html = `<span class="crumb ${nav.level==='ytd-zone'?'active':''}" data-go="ytd-zone">Central Zone (YTD)</span>`;
+    if (nav.level === 'ytd-region'){
+      html += `<span class="crumb-sep">›</span><span class="crumb active" data-go="ytd-region">Regions (YTD)</span>`;
+    }
+  } else {
+    html = `<span class="crumb ${nav.level==='zone'?'active':''}" data-go="zone">Central Zone</span>`;
+    if (nav.level === 'region' || nav.level === 'outlet'){
+      html += `<span class="crumb-sep">›</span><span class="crumb ${nav.level==='region'?'active':''}" data-go="region">Regions</span>`;
+    }
+    if (nav.level === 'outlet'){
+      const label = nav.region ? nav.region : 'All Outlets';
+      html += `<span class="crumb-sep">›</span><span class="crumb active">${label}</span>`;
+    }
   }
   bc.innerHTML = html;
   bc.querySelectorAll('.crumb[data-go]').forEach(el => {
@@ -4978,8 +5141,8 @@ function renderBreadcrumb(){
 
 function goTo(level, region){
   nav.level = level;
-  if (level === 'zone') nav.region = null;
-  if (level === 'region') nav.region = null;
+  if (level === 'zone' || level === 'ytd-zone') nav.region = null;
+  if (level === 'region' || level === 'ytd-region') nav.region = null;
   if (level === 'outlet' && region !== undefined) {
     nav.region = region;
     outletState.region = region || '';
@@ -4988,6 +5151,13 @@ function goTo(level, region){
   document.getElementById('screen-' + level).classList.add('active');
   renderBreadcrumb();
   if (level === 'outlet') renderOutletScreen();
+}
+
+function switchMode(newMode){
+  mode = newMode;
+  document.getElementById('modeYtdBtn').classList.toggle('active', mode === 'ytd');
+  document.getElementById('modeCurrentBtn').classList.toggle('active', mode === 'current');
+  goTo(mode === 'ytd' ? 'ytd-zone' : 'zone');
 }
 
 // ---------- entity card (zone / region) builder ----------
@@ -5050,6 +5220,83 @@ function renderRegionScreen(){
   document.getElementById('regionCards').innerHTML = REGIONS.map(r => entityCardHtml(r, 'region')).join('');
   bindEntityCardEvents('regionCards');
 }
+
+// ---------- YTD entity card (zone / region) builder ----------
+function pacingFlagClass(flag){
+  if (flag === 'Green') return 'status-good';
+  if (flag === 'Red') return 'status-bad';
+  if (flag === 'Amber') return 'status-warn';
+  return 'status-gray';
+}
+function ytdEntityCardHtml(e, kind){
+  const achievePct = e.spendTarget > 0 ? Math.min(150, (e.spendActual / e.spendTarget) * 100) : 0;
+  const name = kind === 'ytd-zone' ? e.zone + ' Zone' : e.region;
+  const sub = kind === 'ytd-zone' ? 'YTD roll-up of 4 regions, through last month' : 'YTD, Central Zone';
+
+  const pct = (v) => v === null || v === undefined ? '—' : (v*100).toFixed(0) + '%';
+
+  return `
+    <div class="entity-card" data-kind="${kind}" data-key="${kind==='ytd-zone'?e.zone:e.region}">
+      <div class="entity-card-head">
+        <div>
+          <div class="entity-name">${name}</div>
+          <div class="entity-sub">${sub}</div>
+        </div>
+        <span class="status-badge ${pacingFlagClass(e.pacingFlag)}">${e.pacingFlag || '—'} Pacing</span>
+      </div>
+
+      <div class="achieve-bar-wrap">
+        <div class="achieve-bar-labels">
+          <span>YTD Spend ${fmtInr(e.spendActual)}</span>
+          <span class="achieve-pct">${achievePct.toFixed(1)}% Achieved</span>
+          <span>Target ${fmtInr(e.spendTarget)}</span>
+        </div>
+        <div class="achieve-bar"><div class="achieve-bar-fill" style="width:${achievePct}%"></div></div>
+      </div>
+
+      <div class="metric-tile-strip">
+        <div class="metric-tile">
+          <div class="em-label">Enquiry</div>
+          <div class="em-value">${fmtNum(e.enqActual)}</div>
+          <div class="em-subvalue">Target ${fmtNum(e.enqTarget)} · ${pct(e.enqAchPct)}</div>
+        </div>
+        <div class="metric-tile">
+          <div class="em-label">Retail</div>
+          <div class="em-value">${fmtNum(e.retailActual)}</div>
+          <div class="em-subvalue">Target ${fmtNum(e.retailTarget)} · ${pct(e.retailAchPct)}</div>
+        </div>
+        <div class="metric-tile">
+          <div class="em-label">Conversion %</div>
+          <div class="em-value">${e.convActual!==null&&e.convActual!==undefined?(e.convActual*100).toFixed(1)+'%':'—'}</div>
+          <div class="em-subvalue">Target ${e.convTarget!==null&&e.convTarget!==undefined?(e.convTarget*100).toFixed(1)+'%':'—'}</div>
+        </div>
+        <div class="metric-tile">
+          <div class="em-label">CPE</div>
+          <div class="em-value">${fmtInr(e.cpeActual)}</div>
+          <div class="em-subvalue">Target ${fmtInr(e.cpeTarget)}</div>
+        </div>
+        <div class="metric-tile">
+          <div class="em-label">CPR</div>
+          <div class="em-value">${fmtInr(e.cprActual)}</div>
+          <div class="em-subvalue">Target ${fmtInr(e.cprTarget)}</div>
+        </div>
+      </div>
+
+      ${e.comment ? `<div class="suggestion-box" style="margin-bottom:14px;">${e.comment}</div>` : ''}
+
+      ${kind === 'ytd-zone' ? `<button class="view-btn" data-kind="ytd-zone" data-key="${e.zone}">View Regions (YTD) →</button>` : ''}
+    </div>
+  `;
+}
+
+function renderYtdZoneScreen(){
+  document.getElementById('ytdZoneCards').innerHTML = ytdEntityCardHtml(YTD_ZONE, 'ytd-zone');
+  bindEntityCardEvents('ytdZoneCards');
+}
+function renderYtdRegionScreen(){
+  document.getElementById('ytdRegionCards').innerHTML = YTD_REGIONS.map(r => ytdEntityCardHtml(r, 'ytd-region')).join('');
+  bindEntityCardEvents('ytdRegionCards');
+}
 function bindEntityCardEvents(containerId){
   const el = document.getElementById(containerId);
   el.querySelectorAll('.entity-card').forEach(card => {
@@ -5062,6 +5309,8 @@ function bindEntityCardEvents(containerId){
 function handleDrill(kind, key){
   if (kind === 'zone') goTo('region');
   else if (kind === 'region') goTo('outlet', key);
+  else if (kind === 'ytd-zone') goTo('ytd-region');
+  // ytd-region has no further drill — YTD stops at region level by design
 }
 
 // ---------- outlet screen ----------
@@ -5294,8 +5543,13 @@ addTap(document.getElementById('drawerOverlay'), closeDrawer);
 populateOutletFilters();
 renderZoneScreen();
 renderRegionScreen();
+renderYtdZoneScreen();
+renderYtdRegionScreen();
 renderBreadcrumb();
 initNameModal();
+
+addTap(document.getElementById('modeYtdBtn'), () => switchMode('ytd'));
+addTap(document.getElementById('modeCurrentBtn'), () => switchMode('current'));
 
 </script>
 </body>
