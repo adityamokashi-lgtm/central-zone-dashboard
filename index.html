@@ -4687,7 +4687,7 @@ function openDrawer(code){
       <div class="kpi-grid">
         <div class="kpi-box"><div class="kpi-label">Remaining Wallet</div><div class="kpi-value">${fmtInr(o.remainingWallet)}</div></div>
         <div class="kpi-box"><div class="kpi-label">Daily Budget</div><div class="kpi-value">${fmtInr(o.totalDailyBudget)}</div></div>
-        <div class="kpi-box"><div class="kpi-label">DB Cost to EOM</div><div class="kpi-value">${fmtInr(o.dbCostToEOM)}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Total DB by EOM</div><div class="kpi-value">${fmtInr(o.dbCostToEOM)}</div></div>
         <div class="kpi-box"><div class="kpi-label">${o.suggestedNewDB ? 'Suggested New DB' : 'Dark Days'}</div><div class="kpi-value">${o.suggestedNewDB ? fmtInr(o.suggestedNewDB) : (o.darkDays!==null&&o.darkDays!==undefined ? o.darkDays.toFixed(1) : '—')}</div></div>
       </div>
     </div>
