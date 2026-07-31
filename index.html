@@ -5416,6 +5416,17 @@ function ytdEntityCardHtml(e, kind){
 
   const pct = (v) => v === null || v === undefined ? '—' : (v*100).toFixed(0) + '%';
 
+  // Per-metric RAG: higher-is-better metrics (Enquiry, Retail, Conversion%) use
+  // actual/target directly. Cost metrics (CPE, CPR) are lower-is-better, so the
+  // ratio is inverted (target/actual) before applying the same Green/Amber/Red
+  // thresholds — a CPE well below target should read Green, not Red.
+  const enqFlag = (e.enqTarget > 0 && e.enqActual !== null && e.enqActual !== undefined) ? achievementFlag((e.enqActual/e.enqTarget)*100) : null;
+  const retailFlag = (e.retailTarget > 0 && e.retailActual !== null && e.retailActual !== undefined) ? achievementFlag((e.retailActual/e.retailTarget)*100) : null;
+  const convFlag = (e.convTarget > 0 && e.convActual !== null && e.convActual !== undefined) ? achievementFlag((e.convActual/e.convTarget)*100) : null;
+  const cpeFlag = (e.cpeActual > 0 && e.cpeTarget !== null && e.cpeTarget !== undefined) ? achievementFlag((e.cpeTarget/e.cpeActual)*100) : null;
+  const cprFlag = (e.cprActual > 0 && e.cprTarget !== null && e.cprTarget !== undefined) ? achievementFlag((e.cprTarget/e.cprActual)*100) : null;
+  const tileBorder = (flag) => flag ? `border-left:4px solid var(--${flag==='Green'?'good':flag==='Amber'?'warn':'bad'});` : '';
+
   return `
     <div class="entity-card" data-kind="${kind}" data-key="${kind==='ytd-zone'?e.zone:e.region}">
       <div class="entity-card-head">
@@ -5436,27 +5447,27 @@ function ytdEntityCardHtml(e, kind){
       </div>
 
       <div class="metric-tile-strip">
-        <div class="metric-tile">
+        <div class="metric-tile" style="${tileBorder(enqFlag)}">
           <div class="em-label">Enquiry</div>
           <div class="em-value">${fmtNum(e.enqActual)}</div>
           <div class="em-subvalue">Target ${fmtNum(e.enqTarget)} · ${pct(e.enqAchPct)}</div>
         </div>
-        <div class="metric-tile">
+        <div class="metric-tile" style="${tileBorder(retailFlag)}">
           <div class="em-label">Retail</div>
           <div class="em-value">${fmtNum(e.retailActual)}</div>
           <div class="em-subvalue">Target ${fmtNum(e.retailTarget)} · ${pct(e.retailAchPct)}</div>
         </div>
-        <div class="metric-tile">
+        <div class="metric-tile" style="${tileBorder(convFlag)}">
           <div class="em-label">Conversion %</div>
           <div class="em-value">${e.convActual!==null&&e.convActual!==undefined?(e.convActual*100).toFixed(1)+'%':'—'}</div>
           <div class="em-subvalue">Target ${e.convTarget!==null&&e.convTarget!==undefined?(e.convTarget*100).toFixed(1)+'%':'—'}</div>
         </div>
-        <div class="metric-tile">
+        <div class="metric-tile" style="${tileBorder(cpeFlag)}">
           <div class="em-label">CPE</div>
           <div class="em-value">${fmtInr(e.cpeActual)}</div>
           <div class="em-subvalue">Target ${fmtInr(e.cpeTarget)}</div>
         </div>
-        <div class="metric-tile">
+        <div class="metric-tile" style="${tileBorder(cprFlag)}">
           <div class="em-label">CPR</div>
           <div class="em-value">${fmtInr(e.cprActual)}</div>
           <div class="em-subvalue">Target ${fmtInr(e.cprTarget)}</div>
